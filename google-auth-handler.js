@@ -243,9 +243,10 @@ class GoogleAuthHandler {
                     // Log in existing user
                     this.loginExistingGoogleUser(existingUser);
                 } else {
-                    // No account found - suggest registration
-                    this.showMessage('No account found with this Google email. Please register first or use a different sign-in method.', 'error');
-                    return;
+                    // Auto-create account for new Google users
+                    console.log('🆕 New Google user detected, creating account automatically...');
+                    this.showMessage('Creating your account with Google...', 'info');
+                    await this.createGoogleUser(googleUser);
                 }
             } else if (action === 'register') {
                 if (existingUser) {
