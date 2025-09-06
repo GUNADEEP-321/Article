@@ -1,0 +1,56 @@
+<svg width="200" height="60" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Gradient definitions -->
+    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0099cc;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="iconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#0099cc;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00d4ff;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Glow effect -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background circle for icon -->
+  <circle cx="100" cy="30" r="25" fill="url(#iconGradient)" opacity="0.15"/>
+  
+  <!-- Main icon - Code brackets (behind text) -->
+  <g filter="url(#glow)">
+    <!-- Left bracket -->
+    <path d="M 85 15 L 95 15 L 95 22 L 90 22 L 90 18 L 85 18 Z" fill="url(#iconGradient)"/>
+    <path d="M 85 38 L 95 38 L 95 45 L 90 45 L 90 42 L 85 42 Z" fill="url(#iconGradient)"/>
+    
+    <!-- Right bracket -->
+    <path d="M 105 15 L 115 15 L 115 18 L 110 18 L 110 22 L 105 22 Z" fill="url(#iconGradient)"/>
+    <path d="M 105 38 L 115 38 L 115 42 L 110 42 L 110 45 L 105 45 Z" fill="url(#iconGradient)"/>
+    
+    <!-- Center dot -->
+    <circle cx="100" cy="30" r="3" fill="url(#iconGradient)"/>
+  </g>
+  
+  <!-- Text "TechBlog" (in front) -->
+  <text x="55" y="25" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff">
+    Tech<tspan fill="url(#logoGradient)">Blog</tspan>
+  </text>
+  
+  <!-- Subtitle -->
+  <text x="55" y="40" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="400" fill="#b3b3b3">
+    Your Tech Destination
+  </text>
+  
+  <!-- Decorative elements -->
+  <circle cx="180" cy="15" r="2" fill="url(#iconGradient)" opacity="0.6"/>
+  <circle cx="185" cy="25" r="1.5" fill="url(#iconGradient)" opacity="0.4"/>
+  <circle cx="175" cy="45" r="1" fill="url(#iconGradient)" opacity="0.3"/>
+</svg> 

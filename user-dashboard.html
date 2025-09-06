@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - TechBlog</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <a href="index.html">
+                        <img src="logo-icon.svg" alt="Logo" class="logo-icon">
+                        <span>TechBlog</span>
+                    </a>
+                </div>
+                
+                <div class="nav-menu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="#" class="nav-link active">Dashboard</a>
+                </div>
+                
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="dashboard-main">
+        <div class="container">
+            <h1>User Dashboard</h1>
+            
+            <div id="authRequiredMessage" class="auth-required">
+                <h2>Login Required</h2>
+                <button class="btn btn-primary" id="dashboardLoginBtn">Login</button>
+            </div>
+
+            <div id="dashboardContent" style="display: none;">
+                <div class="dashboard-card">
+                    <h3>Profile</h3>
+                    <div class="profile-info">
+                        <img id="dashboardAvatar" src="" alt="Avatar" class="avatar">
+                        <div>
+                            <h4 id="dashboardUserName">Loading...</h4>
+                            <p id="dashboardUserEmail">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Statistics</h3>
+                    <div class="stats">
+                        <div>
+                            <span id="totalArticlesRead">0</span>
+                            <label>Articles Read</label>
+                        </div>
+                        <div>
+                            <span id="totalBookmarks">0</span>
+                            <label>Bookmarks</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Actions</h3>
+                    <div class="actions">
+                        <button id="editProfileBtn">
+                            <i class="fas fa-user-edit"></i>
+                            <span>Edit Profile</span>
+                        </button>
+                        <button id="viewHistoryBtn">
+                            <i class="fas fa-history"></i>
+                            <span>History</span>
+                        </button>
+                        <button id="viewBookmarksBtn">
+                            <i class="fas fa-bookmark"></i>
+                            <span>Bookmarks</span>
+                        </button>
+                        <button id="logoutBtn" class="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="user-auth-system.js"></script>
+    <script src="user-profile-manager.js"></script>
+    <script src="reading-history-manager.js"></script>
+    <script src="user-dashboard.js"></script>
+</body>
+</html>

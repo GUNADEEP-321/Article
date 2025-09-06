@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading-Focused Article Experience - TechBlog</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .demo-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .demo-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            border-radius: 16px;
+        }
+        
+        .feature-list {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 1px solid var(--bg-tertiary);
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--bg-tertiary);
+        }
+        
+        .feature-item:last-child {
+            border-bottom: none;
+        }
+        
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--accent-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .demo-actions {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .demo-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: var(--accent-primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .demo-btn:hover {
+            background: var(--accent-secondary);
+            transform: translateY(-2px);
+        }
+        
+        .shortcuts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .shortcut-card {
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--bg-tertiary);
+        }
+        
+        .shortcut-key {
+            background: var(--bg-tertiary);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <div class="demo-header">
+            <h1><i class="fas fa-book-open"></i> Reading-Focused Article Experience</h1>
+            <p>Clean, distraction-free reading with essential features only</p>
+        </div>
+        
+        <div class="feature-list">
+            <h2>✨ What's New in Reading Mode</h2>
+            
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <div>
+                    <strong>Distraction-Free Design</strong>
+                    <p>Removed sidebars, ads, and promotional content for pure reading focus</p>
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-font"></i>
+                </div>
+                <div>
+                    <strong>Optimized Typography</strong>
+                    <p>Enhanced font size, line height, and spacing for comfortable reading</p>
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-hand-pointer"></i>
+                </div>
+                <div>
+                    <strong>Simple Interactions</strong>
+                    <p>Essential like, share, and bookmark actions with minimal UI</p>
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div>
+                    <strong>Reading Progress</strong>
+                    <p>Subtle progress indicator without disrupting the reading flow</p>
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <i class="fas fa-arrows-alt-h"></i>
+                </div>
+                <div>
+                    <strong>Easy Navigation</strong>
+                    <p>Simple previous/next article navigation</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="feature-list">
+            <h2>⌨️ Reading Shortcuts</h2>
+            <div class="shortcuts-grid">
+                <div class="shortcut-card">
+                    <strong>Article Actions</strong>
+                    <ul style="margin: 0.5rem 0; padding-left: 1rem;">
+                        <li><span class="shortcut-key">L</span> - Like article</li>
+                        <li><span class="shortcut-key">S</span> - Share article</li>
+                        <li><span class="shortcut-key">B</span> - Bookmark article</li>
+                    </ul>
+                </div>
+                
+                <div class="shortcut-card">
+                    <strong>Reading Controls</strong>
+                    <ul style="margin: 0.5rem 0; padding-left: 1rem;">
+                        <li><span class="shortcut-key">+</span> - Increase font size</li>
+                        <li><span class="shortcut-key">-</span> - Decrease font size</li>
+                    </ul>
+                </div>
+                
+                <div class="shortcut-card">
+                    <strong>Navigation</strong>
+                    <ul style="margin: 0.5rem 0; padding-left: 1rem;">
+                        <li><span class="shortcut-key">Ctrl + ←</span> - Previous article</li>
+                        <li><span class="shortcut-key">Ctrl + →</span> - Next article</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="feature-list">
+            <h2>📱 Mobile Optimized</h2>
+            <p>The reading experience is fully optimized for mobile devices with:</p>
+            <ul style="padding-left: 2rem;">
+                <li>Touch-friendly interaction buttons</li>
+                <li>Responsive typography that scales perfectly</li>
+                <li>Simplified navigation for smaller screens</li>
+                <li>Optimized spacing and margins</li>
+            </ul>
+        </div>
+        
+        <div class="demo-actions">
+            <a href="article.html?id=1" class="demo-btn">
+                <i class="fas fa-book-open"></i> Experience Reading Mode
+            </a>
+            <a href="enhanced-design-demo.html" class="demo-btn">
+                <i class="fas fa-magic"></i> View Enhanced Mode
+            </a>
+            <a href="index.html" class="demo-btn">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+        </div>
+        
+        <div class="feature-list" style="text-align: center;">
+            <h2>🎯 Perfect for</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                <div>📖 Long-form reading</div>
+                <div>📱 Mobile reading</div>
+                <div>🎯 Focused study sessions</div>
+                <div>♿ Accessibility needs</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Load theme preference
+        const theme = localStorage.getItem('theme') || 'dark';
+        document.body.className = theme === 'light' ? 'light-theme' : 'dark-theme';
+        
+        // Show notification about reading mode
+        setTimeout(() => {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--accent-primary);
+                color: white;
+                padding: 16px 20px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 10000;
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+            `;
+            notification.innerHTML = `
+                <i class="fas fa-book-open"></i> 
+                Reading mode is now available! 
+                <button onclick="this.parentElement.remove()" style="background:none;border:none;color:white;margin-left:10px;cursor:pointer;">&times;</button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.style.transform = 'translateX(100%)';
+                    setTimeout(() => notification.remove(), 300);
+                }
+            }, 4000);
+        }, 1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monetization Dashboard - TechBlog</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .dashboard {
+            padding: var(--spacing-xl);
+            background: var(--bg-primary);
+            min-height: 100vh;
+        }
+        
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-2xl);
+        }
+        
+        .dashboard-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            border: 1px solid var(--bg-tertiary);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+            color: var(--text-primary);
+        }
+        
+        .card-header i {
+            font-size: 1.5rem;
+            color: var(--accent-primary);
+        }
+        
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .metric-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        .actions {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+            margin-top: var(--spacing-xl);
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="dashboard-header">
+            <h1><i class="fas fa-chart-line"></i> Monetization Dashboard</h1>
+            <p>Track your TechBlog revenue and engagement metrics</p>
+        </div>
+        
+        <!-- Revenue Metrics -->
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <i class="fas fa-dollar-sign"></i>
+                    <h3>Total Revenue</h3>
+                </div>
+                <div class="metric-value" id="totalRevenue">$0</div>
+                <div class="metric-label">All time earnings</div>
+            </div>
+            
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <i class="fas fa-crown"></i>
+                    <h3>Premium Subscribers</h3>
+                </div>
+                <div class="metric-value" id="premiumUsers">0</div>
+                <div class="metric-label">Active subscriptions</div>
+            </div>
+            
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <i class="fas fa-percentage"></i>
+                    <h3>Conversion Rate</h3>
+                </div>
+                <div class="metric-value" id="conversionRate">0%</div>
+                <div class="metric-label">Visitor to premium</div>
+            </div>
+            
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email Subscribers</h3>
+                </div>
+                <div class="metric-value" id="emailSubscribers">0</div>
+                <div class="metric-label">Newsletter signups</div>
+            </div>
+        </div>
+        
+        <!-- Actions -->
+        <div class="actions">
+            <button class="btn btn-primary" onclick="refreshData()">
+                <i class="fas fa-sync-alt"></i>
+                <span>Refresh Data</span>
+            </button>
+            <button class="btn btn-secondary" onclick="exportData()">
+                <i class="fas fa-download"></i>
+                <span>Export Data</span>
+            </button>
+            <button class="btn btn-secondary" onclick="location.href='index.html'">
+                <i class="fas fa-home"></i>
+                <span>Back to Site</span>
+            </button>
+        </div>
+    </div>
+    
+    <script src="monetization-analytics.js"></script>
+    <script src="enhanced-hover-effects.js"></script>
+    <script>
+        function updateDashboard() {
+            const data = getAnalyticsDashboard();
+            
+            document.getElementById('totalRevenue').textContent = `$${data.revenue.total.toFixed(2)}`;
+            document.getElementById('premiumUsers').textContent = data.metrics.premiumUsers;
+            document.getElementById('conversionRate').textContent = `${data.metrics.conversionRate.toFixed(1)}%`;
+            document.getElementById('emailSubscribers').textContent = data.metrics.emailSubscribers;
+        }
+        
+        function refreshData() {
+            updateDashboard();
+            alert('Dashboard refreshed!');
+        }
+        
+        function exportData() {
+            const data = monetizationAnalytics.exportData();
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `monetization-data-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+        
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', () => {
+            updateDashboard();
+            setInterval(updateDashboard, 30000);
+        });
+        
+        // Load theme
+        const theme = localStorage.getItem('theme') || 'dark';
+        document.body.className = theme === 'light' ? 'light-theme' : 'dark-theme';
+    </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="iconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#0099cc;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00d4ff;stop-opacity:1" />
+    </linearGradient>
+    
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge> 
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="20" cy="20" r="18" fill="url(#iconGradient)" opacity="0.15"/>
+  
+  <!-- Main icon - Code brackets (behind) -->
+  <g filter="url(#glow)">
+    <!-- Left bracket -->
+    <path d="M 8 10 L 14 10 L 14 14 L 12 14 L 12 12 L 8 12 Z" fill="url(#iconGradient)"/>
+    <path d="M 8 26 L 14 26 L 14 30 L 12 30 L 12 28 L 8 28 Z" fill="url(#iconGradient)"/>
+    
+    <!-- Right bracket -->
+    <path d="M 26 10 L 32 10 L 32 12 L 28 12 L 28 14 L 26 14 Z" fill="url(#iconGradient)"/>
+    <path d="M 26 26 L 32 26 L 32 28 L 28 28 L 28 30 L 26 30 Z" fill="url(#iconGradient)"/>
+    
+    <!-- Center dot -->
+    <circle cx="20" cy="20" r="2" fill="url(#iconGradient)"/>
+  </g>
+  
+  <!-- Overlay text "TB" (in front) -->
+  <text x="20" y="25" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff" opacity="0.9">
+    TB
+  </text>
+</svg> 

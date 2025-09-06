@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Hover Effects Demo - TechBlog</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .demo-section {
+            padding: var(--spacing-2xl) 0;
+            border-bottom: 1px solid var(--bg-tertiary);
+        }
+        
+        .demo-title {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+            color: var(--text-primary);
+        }
+        
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .demo-item {
+            background: var(--bg-card);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--bg-tertiary);
+            text-align: center;
+        }
+        
+        .demo-description {
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-md);
+            font-size: 0.9rem;
+        }
+        
+        .effect-showcase {
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            margin: var(--spacing-md) 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="logo-icon.svg" alt="TechBlog Logo" class="logo-icon">
+                    <span>TechBlog</span>
+                    <span class="portfolio-link">
+                        <a href="https://gunadeep.netlify.app" target="_blank" rel="noopener noreferrer" title="Portfolio by GunaDeep">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span class="portfolio-text">by GunaDeep</span>
+                        </a>
+                    </span>
+                </div>
+                
+                <div class="nav-menu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="article.html?id=1" class="nav-link">Article</a>
+                    <a href="dashboard.html" class="nav-link">Dashboard</a>
+                    <a href="#demo" class="nav-link active">Demo</a>
+                </div>
+                
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section" id="demo">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        Enhanced Hover Effects
+                        <span class="gradient-text">Showcase</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Experience our advanced JavaScript hover effects and interactions
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Article Cards Demo -->
+        <section class="demo-section">
+            <div class="container">
+                <h2 class="demo-title">Article Card Effects</h2>
+                <div class="demo-grid">
+                    <div class="article-card">
+                        <img src="https://picsum.photos/400/200?random=demo1" alt="Demo Article" class="article-image">
+                        <div class="article-content">
+                            <div class="article-meta">
+                                <span class="article-category">Demo</span>
+                                <span class="article-date">Dec 20, 2024</span>
+                                <span class="article-read-time">3 min read</span>
+                            </div>
+                            <h3 class="article-title">Enhanced Hover Effects Demo</h3>
+                            <p class="article-excerpt">Experience 3D tilt, shine effects, floating particles, and smooth animations.</p>
+                            <div class="article-footer">
+                                <div class="article-stats">
+                                    <span class="stat">
+                                        <i class="fas fa-eye"></i>
+                                        1.2K
+                                    </span>
+                                    <span class="stat">
+                                        <i class="fas fa-heart"></i>
+                                        89
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="article-card">
+                        <img src="https://picsum.photos/400/200?random=demo2" alt="Demo Article" class="article-image">
+                        <div class="article-content">
+                            <div class="article-meta">
+                                <span class="article-category">Technology</span>
+                                <span class="article-date">Dec 19, 2024</span>
+                                <span class="article-read-time">5 min read</span>
+                            </div>
+                            <h3 class="article-title">Interactive Design Patterns</h3>
+                            <p class="article-excerpt">Gradient overlays, magnetic effects, and ripple animations create engaging user experiences.</p>
+                            <div class="article-footer">
+                                <div class="article-stats">
+                                    <span class="stat">
+                                        <i class="fas fa-eye"></i>
+                                        2.1K
+                                    </span>
+                                    <span class="stat">
+                                        <i class="fas fa-heart"></i>
+                                        156
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Button Effects Demo -->
+        <section class="demo-section">
+            <div class="container">
+                <h2 class="demo-title">Button Effects</h2>
+                <div class="demo-grid">
+                    <div class="demo-item">
+                        <div class="demo-description">Primary Button with Glow & Ripple</div>
+                        <div class="effect-showcase">
+                            <button class="btn btn-primary">
+                                <i class="fas fa-star"></i>
+                                <span>Hover Me</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-item">
+                        <div class="demo-description">Premium Button with Magnetic Effect</div>
+                        <div class="effect-showcase">
+                            <button class="btn btn-premium">
+                                <i class="fas fa-crown"></i>
+                                <span>Premium Button</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-item">
+                        <div class="demo-description">Secondary Button with Animations</div>
+                        <div class="effect-showcase">
+                            <button class="btn btn-secondary">
+                                <i class="fas fa-download"></i>
+                                <span>Download</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Affiliate Product Demo -->
+        <section class="demo-section">
+            <div class="container">
+                <h2 class="demo-title">Affiliate Product Effects</h2>
+                <div class="demo-grid">
+                    <div class="affiliate-product">
+                        <img src="https://picsum.photos/300/200?random=product1" alt="Demo Product" class="product-image">
+                        <div class="product-info">
+                            <h4 class="product-name">JavaScript Mastery Course</h4>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="rating-text">4.8 (1,234 reviews)</span>
+                            </div>
+                            <div class="product-pricing">
+                                <span class="current-price">$89.99</span>
+                                <span class="original-price">$199.99</span>
+                                <span class="discount">Save 55%</span>
+                            </div>
+                            <button class="btn btn-affiliate">
+                                <i class="fas fa-external-link-alt"></i>
+                                <span>Learn More</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="affiliate-product">
+                        <img src="https://picsum.photos/300/200?random=product2" alt="Demo Product" class="product-image">
+                        <div class="product-info">
+                            <h4 class="product-name">React Developer Bundle</h4>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="rating-text">4.9 (856 reviews)</span>
+                            </div>
+                            <div class="product-pricing">
+                                <span class="current-price">$149.99</span>
+                                <span class="original-price">$299.99</span>
+                                <span class="discount">Save 50%</span>
+                            </div>
+                            <button class="btn btn-affiliate">
+                                <i class="fas fa-external-link-alt"></i>
+                                <span>Get Bundle</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Support Button Demo -->
+        <section class="demo-section">
+            <div class="container">
+                <h2 class="demo-title">Support Button Effects</h2>
+                <div class="support-options">
+                    <button class="support-btn">
+                        <span class="amount">$5</span>
+                        <span class="desc">Buy us a coffee</span>
+                    </button>
+                    <button class="support-btn featured">
+                        <span class="amount">$15</span>
+                        <span class="desc">Support our mission</span>
+                    </button>
+                    <button class="support-btn">
+                        <span class="amount">$50</span>
+                        <span class="desc">Become a patron</span>
+                    </button>
+                    <button class="support-btn custom">
+                        <span class="amount">Custom</span>
+                        <span class="desc">Your choice</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Image Effects Demo -->
+        <section class="demo-section">
+            <div class="container">
+                <h2 class="demo-title">Image Hover Effects</h2>
+                <div class="demo-grid">
+                    <div style="position: relative; border-radius: var(--radius-lg); overflow: hidden;">
+                        <img src="https://picsum.photos/400/300?random=image1" alt="Demo Image" style="width: 100%; height: 200px; object-fit: cover; cursor: pointer;">
+                    </div>
+                    <div style="position: relative; border-radius: var(--radius-lg); overflow: hidden;">
+                        <img src="https://picsum.photos/400/300?random=image2" alt="Demo Image" style="width: 100%; height: 200px; object-fit: cover; cursor: pointer;">
+                    </div>
+                </div>
+                <p class="demo-description">Click on images to see the zoom modal effect</p>
+            </div>
+        </section>
+
+        <!-- Effects List -->
+        <section class="demo-section">
+            <div class="container">
+                <h2 class="demo-title">All Enhanced Effects</h2>
+                <div class="demo-grid">
+                    <div class="demo-item">
+                        <h4><i class="fas fa-magic"></i> 3D Tilt Effect</h4>
+                        <p>Cards respond to mouse movement with realistic 3D perspective transforms.</p>
+                    </div>
+                    
+                    <div class="demo-item">
+                        <h4><i class="fas fa-sparkles"></i> Shine Animation</h4>
+                        <p>Dynamic light effects that follow cursor movement across elements.</p>
+                    </div>
+                    
+                    <div class="demo-item">
+                        <h4><i class="fas fa-circle"></i> Floating Particles</h4>
+                        <p>Animated particles that appear and float around hovered elements.</p>
+                    </div>
+                    
+                    <div class="demo-item">
+                        <h4><i class="fas fa-expand"></i> Ripple Effects</h4>
+                        <p>Material Design inspired ripple animations on click interactions.</p>
+                    </div>
+                    
+                    <div class="demo-item">
+                        <h4><i class="fas fa-magnet"></i> Magnetic Buttons</h4>
+                        <p>Buttons that subtly move toward the cursor creating magnetic attraction.</p>
+                    </div>
+                    
+                    <div class="demo-item">
+                        <h4><i class="fas fa-mouse-pointer"></i> Custom Cursor</h4>
+                        <p>Dynamic cursor that changes appearance based on hovered elements.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="logo-icon.svg" alt="TechBlog Logo" class="logo-icon">
+                        <span>TechBlog</span>
+                    </div>
+                    <p>Enhanced with advanced hover effects and interactive JavaScript animations.</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 TechBlog Enhanced. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="enhanced-hover-effects.js"></script>
+    <script>
+        // Load theme preference
+        const theme = localStorage.getItem('theme') || 'dark';
+        document.body.className = theme === 'light' ? 'light-theme' : 'dark-theme';
+
+        // Theme toggle
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            if (document.body.classList.contains('light-theme')) {
+                document.body.classList.replace('light-theme', 'dark-theme');
+                localStorage.setItem('theme', 'dark');
+                document.getElementById('themeToggle').innerHTML = '<i class="fas fa-moon"></i>';
+            } else {
+                document.body.classList.replace('dark-theme', 'light-theme');
+                localStorage.setItem('theme', 'light');
+                document.getElementById('themeToggle').innerHTML = '<i class="fas fa-sun"></i>';
+            }
+        });
+    </script>
+</body>
+</html>

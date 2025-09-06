@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - TechBlog</title>
+    <meta name="description" content="Login to your TechBlog account to access personalized features.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="logo-icon.svg">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Google Sign-In API -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <meta name="google-signin-client_id" content="732488812409-op5il3e42rl4klg1h8da7huk7l85kplr.apps.googleusercontent.com">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <a href="index.html">
+                        <img src="logo-icon.svg" alt="TechBlog Logo" class="logo-icon">
+                        <span>TechBlog</span>
+                    </a>
+                </div>
+                
+                <div class="nav-menu">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="#" class="nav-link active">Login</a>
+                </div>
+                
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="login-main">
+        <!-- Background Elements -->
+        <div class="login-bg-elements">
+            <div class="bg-circle bg-circle-1"></div>
+            <div class="bg-circle bg-circle-2"></div>
+            <div class="bg-circle bg-circle-3"></div>
+            <div class="bg-gradient-overlay"></div>
+        </div>
+        
+        <div class="container">
+            <div class="login-container">
+                <!-- Enhanced Header with Logo -->
+                <div class="login-header">
+                    <div class="login-logo">
+                        <img src="logo-icon.svg" alt="TechBlog Logo" class="login-logo-icon">
+                        <span class="login-logo-text">TechBlog</span>
+                    </div>
+                    <div class="login-title-section">
+                        <h1 class="login-title">Welcome Back!</h1>
+                        <p class="login-subtitle">Sign in to your TechBlog account and continue your tech journey</p>
+                    </div>
+                </div>
+                
+                <!-- Enhanced Tabs Section -->
+                <div class="login-tabs">
+                    <div class="tab-slider"></div>
+                    <button class="login-tab active" data-tab="login">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Login</span>
+                    </button>
+                    <button class="login-tab" data-tab="register">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Register</span>
+                    </button>
+                </div>
+                
+                <!-- Enhanced Login Form -->
+                <form class="login-form active" id="loginForm" data-form="login">
+                    <div class="form-group floating-label">
+                        <input type="text" id="loginEmailOrUsername" required placeholder=" ">
+                        <label for="loginEmailOrUsername">
+                            <i class="fas fa-user"></i>
+                            <span>Email or Username</span>
+                        </label>
+                        <div class="form-field-icon">
+                            <i class="fas fa-at"></i>
+                        </div>
+                    </div>
+                    <div class="form-group floating-label">
+                        <div class="password-input-wrapper">
+                            <input type="password" id="loginPassword" required placeholder=" ">
+                            <label for="loginPassword">
+                                <i class="fas fa-lock"></i>
+                                <span>Password</span>
+                            </label>
+                            <button type="button" class="password-toggle" id="loginPasswordToggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Remember Me and Forgot Password -->
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" id="rememberMe">
+                            <span class="checkmark"></span>
+                            <span class="remember-text">Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-full btn-enhanced">
+                        <span class="btn-text">Sign In</span>
+                        <span class="btn-icon">
+                            <i class="fas fa-sign-in-alt"></i>
+                        </span>
+                        <div class="btn-loading">
+                            <div class="loading-spinner"></div>
+                        </div>
+                    </button>
+                    
+                    <!-- Divider -->
+                    <div class="login-divider">
+                        <span>or continue with</span>
+                    </div>
+                    
+                    <!-- Social Login Options -->
+                    <div class="social-login">
+                        <button type="button" class="social-btn google-btn">
+                            <i class="fab fa-google"></i>
+                            <span>Google</span>
+                        </button>
+                        <button type="button" class="social-btn github-btn">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub</span>
+                        </button>
+                        <button type="button" class="social-btn twitter-btn">
+                            <i class="fab fa-twitter"></i>
+                            <span>Twitter</span>
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Enhanced Register Form -->
+                <form class="login-form" id="registerForm" data-form="register">
+                    <div class="form-row">
+                        <div class="form-group floating-label">
+                            <input type="text" id="registerFullName" required placeholder=" ">
+                            <label for="registerFullName">
+                                <i class="fas fa-user"></i>
+                                <span>Full Name</span>
+                            </label>
+                        </div>
+                        <div class="form-group floating-label">
+                            <input type="text" id="registerUsername" required placeholder=" ">
+                            <label for="registerUsername">
+                                <i class="fas fa-user-circle"></i>
+                                <span>Username</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group floating-label">
+                        <input type="email" id="registerEmail" required placeholder=" ">
+                        <label for="registerEmail">
+                            <i class="fas fa-envelope"></i>
+                            <span>Email Address</span>
+                        </label>
+                    </div>
+                    
+                    <div class="form-group floating-label">
+                        <div class="password-input-wrapper">
+                            <input type="password" id="registerPassword" required placeholder=" ">
+                            <label for="registerPassword">
+                                <i class="fas fa-lock"></i>
+                                <span>Password</span>
+                            </label>
+                            <button type="button" class="password-toggle" id="registerPasswordToggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="password-strength" id="passwordStrength">
+                            <div class="strength-bar">
+                                <div class="strength-fill"></div>
+                            </div>
+                            <div class="strength-text">Password strength: <span id="strengthText">Weak</span></div>
+                            <div class="password-requirements" id="passwordRequirements">
+                                <div class="requirement" id="minLength">
+                                    <i class="fas fa-times"></i>
+                                    <span>At least 8 characters</span>
+                                </div>
+                                <div class="requirement" id="hasUppercase">
+                                    <i class="fas fa-times"></i>
+                                    <span>One uppercase letter</span>
+                                </div>
+                                <div class="requirement" id="hasLowercase">
+                                    <i class="fas fa-times"></i>
+                                    <span>One lowercase letter</span>
+                                </div>
+                                <div class="requirement" id="hasNumber">
+                                    <i class="fas fa-times"></i>
+                                    <span>One number</span>
+                                </div>
+                                <div class="requirement" id="hasSpecial">
+                                    <i class="fas fa-times"></i>
+                                    <span>One special character</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group floating-label">
+                        <div class="password-input-wrapper">
+                            <input type="password" id="registerConfirmPassword" required placeholder=" ">
+                            <label for="registerConfirmPassword">
+                                <i class="fas fa-lock"></i>
+                                <span>Confirm Password</span>
+                            </label>
+                            <button type="button" class="password-toggle" id="confirmPasswordToggle">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="password-match" id="passwordMatch"></div>
+                    </div>
+                    
+                    <!-- Terms and Conditions -->
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" id="agreeTerms" required>
+                            <span class="checkmark"></span>
+                            <span class="remember-text">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-full btn-enhanced">
+                        <span class="btn-text">Create Account</span>
+                        <span class="btn-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </span>
+                        <div class="btn-loading">
+                            <div class="loading-spinner"></div>
+                        </div>
+                    </button>
+                    
+                    <!-- Social Register -->
+                    <div class="login-divider">
+                        <span>or sign up with</span>
+                    </div>
+                    
+                    <div class="social-login">
+                        <button type="button" class="social-btn google-btn">
+                            <i class="fab fa-google"></i>
+                            <span>Google</span>
+                        </button>
+                        <button type="button" class="social-btn github-btn">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub</span>
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Enhanced Message Display -->
+                <div class="login-message" id="loginMessage"></div>
+                
+                <!-- Enhanced Footer -->
+                <div class="login-footer">
+                    <div class="test-credentials">
+                        <div class="credentials-header">
+                            <i class="fas fa-info-circle"></i>
+                            <span>Test Credentials</span>
+                        </div>
+                        <div class="credentials-info">
+                            <div class="credential-item">
+                                <span class="label">Email:</span>
+                                <span class="value">test@techblog.com</span>
+                                <button class="copy-btn" data-copy="test@techblog.com">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                            <div class="credential-item">
+                                <span class="label">Password:</span>
+                                <span class="value">test123</span>
+                                <button class="copy-btn" data-copy="test123">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="legal-links">
+                        <p>By continuing, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="logo-icon.svg" alt="TechBlog Logo" class="logo-icon">
+                        <span>TechBlog</span>
+                    </div>
+                    <p>Your ultimate destination for technology insights and cutting-edge tech trends.</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 TechBlog. All rights reserved. | Created by <a href="https://gunadeep.netlify.app" target="_blank" rel="noopener noreferrer">GunaDeep</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Add debugging information
+        console.log('Loading scripts for login page...');
+        window.addEventListener('error', function(e) {
+            console.error('Script error:', e.error, 'in file:', e.filename, 'at line:', e.lineno);
+        });
+    </script>
+    <script src="user-auth-system.js"></script>
+    <script src="login-security-enhancer.js"></script>
+    <script src="google-auth-setup.js"></script>
+    <script src="google-auth-handler.js"></script>
+    <script src="login-page.js"></script>
+    <script src="enhanced-login.js"></script>
+    <script>
+        // Verify scripts loaded
+        window.addEventListener('load', function() {
+            console.log('Page loaded. Auth system available:', !!window.userAuth);
+            console.log('Login page available:', !!window.loginPage);
+        });
+    </script>
+</body>
+</html>

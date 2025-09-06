@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article - TechBlog</title>
+    <meta name="description" content="Read this article on TechBlog – Your ultimate destination for tech articles, tutorials, and trends.">
+    <meta name="keywords" content="Tech, Blog, AI, Programming, Web Development">
+    <meta name="author" content="GunaDeep">
+    <!-- Open Graph -->
+    <meta property="og:title" content="Article - TechBlog">
+    <meta property="og:description" content="Read this article on TechBlog – Your ultimate destination for tech articles, tutorials, and trends.">
+    <meta property="og:image" content="logo-icon.svg">
+    <meta property="og:url" content="https://gunadeep.netlify.app">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#00d4ff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="TechBlog">
+    <link rel="apple-touch-icon" href="logo-icon.svg">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="article-page">
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <img src="logo-icon.svg" alt="TechBlog Logo" class="logo-icon">
+                    <span>TechBlog</span>
+                    <span class="portfolio-link">
+                        <a href="https://gunadeep.netlify.app" target="_blank" rel="noopener noreferrer" title="Portfolio by GunaDeep">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span class="portfolio-text">by GunaDeep</span>
+                        </a>
+                    </span>
+                </div>
+                
+                <div class="nav-menu">
+                    <a href="index.html#home" class="nav-link">Home</a>
+                    <a href="index.html#technology" class="nav-link">Technology</a>
+                    <a href="index.html#programming" class="nav-link">Programming</a>
+                    <a href="index.html#ai" class="nav-link">AI & ML</a>
+                    <a href="index.html#webdev" class="nav-link">Web Dev</a>
+                    <a href="index.html#mobile" class="nav-link">Mobile</a>
+                </div>
+                
+                <!-- Live Search Input -->
+                <div class="navbar-search">
+                    <div class="search-input-container">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="navSearchInput" class="nav-search-input" placeholder="Search articles...">
+                        <button class="search-clear" id="searchClear" style="display: none;">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="search-dropdown" id="searchDropdown">
+                        <!-- Live search results will appear here -->
+                    </div>
+                </div>
+                
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="menu-toggle" id="menuToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Mobile Navigation Overlay -->
+        <div class="nav-overlay" id="navOverlay"></div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="article-content" id="main-content">
+        <div class="container-fluid">
+            <div class="article-container">
+                <!-- Back to Home Button -->
+                <nav class="article-breadcrumb-nav">
+                    <button class="back-to-home" id="backToHome">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Back to Articles</span>
+                    </button>
+                    
+                    <div class="article-breadcrumb">
+                        <a href="index.html" class="breadcrumb-link">
+                            <i class="fas fa-home"></i>
+                            <span>Home</span>
+                        </a>
+                        <i class="fas fa-chevron-right breadcrumb-separator"></i>
+                        <span class="breadcrumb-current" id="breadcrumbCategory">Technology</span>
+                    </div>
+                </nav>
+
+            <!-- Article Loading State -->
+            <div class="loading-state" id="loadingState">
+                <div class="skeleton-article">
+                    <div class="skeleton-tag skeleton"></div>
+                    <div class="skeleton-title skeleton"></div>
+                    <div class="skeleton-meta skeleton"></div>
+                    <div class="skeleton-image skeleton"></div>
+                    <div class="skeleton-text skeleton"></div>
+                    <div class="skeleton-text skeleton"></div>
+                    <div class="skeleton-text skeleton short"></div>
+                </div>
+            </div>
+
+            <!-- Error State -->
+            <div class="error-state" id="errorState" style="display: none;">
+                <div class="error-content">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h2>Article Not Found</h2>
+                    <p>We couldn't find the article you're looking for.</p>
+                    <button class="btn btn-primary" id="backToHomeError">
+                        <i class="fas fa-home"></i>
+                        <span>Back to Home</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Article Details -->
+            <div class="article-details" id="articleDetails">
+                <!-- Article Hero -->
+                <div class="article-hero">
+                    <div class="hero-content">
+                        <div class="article-meta-top">
+                            <span class="article-category" id="articleCategory">Technology</span>
+                            <div class="article-stats">
+                                <span class="article-date" id="articleDate">May 15, 2024</span>
+                                <span class="meta-separator">•</span>
+                                <span class="article-read-time" id="articleReadTime">5 min read</span>
+                                <span class="meta-separator">•</span>
+                                <div class="article-difficulty">
+                                    <i class="fas fa-signal" aria-hidden="true"></i>
+                                    <span>Intermediate</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h1 class="article-title" id="articleTitle">The Future of Artificial Intelligence in 2025</h1>
+                        
+                        <div class="article-subtitle" id="articleSubtitle">
+                            Explore the latest developments in AI technology and how they're reshaping industries across the globe in 2025.
+                        </div>
+                        
+                        <!-- Author Info in Hero -->
+                        <div class="article-author-hero">
+                            <img src="" alt="Author Avatar" class="author-avatar" id="authorAvatar">
+                            <div class="author-details">
+                                <div class="author-name" id="authorName">Sarah Chen</div>
+                                <div class="author-meta">
+                                    <span class="author-title">Senior Tech Writer</span>
+                                    <span class="meta-separator">•</span>
+                                    <span class="author-followers">15.2K followers</span>
+                                </div>
+                            </div>
+                            <button class="follow-btn" id="followBtn">
+                                <i class="fas fa-plus"></i>
+                                <span>Follow</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="article-image-container">
+                        <img src="" alt="Article Image" class="article-image" id="articleImage">
+                        <div class="image-overlay">
+                            <div class="image-caption" id="imageCaption">
+                                AI technology transforming the digital landscape
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="article-progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+
+                <!-- Article Body -->
+                <div class="article-wrapper">
+                    <aside class="article-sidebar">
+                        <!-- Table of Contents -->
+                        <div class="toc-container">
+                            <h3 class="toc-title">
+                                <i class="fas fa-list"></i>
+                                Table of Contents
+                            </h3>
+                            <nav class="table-of-contents" id="tableOfContents">
+                                <ul class="toc-list">
+                                    <li><a href="#introduction" class="toc-link">Introduction</a></li>
+                                    <li><a href="#key-developments" class="toc-link">Key Developments</a></li>
+                                    <li><a href="#industry-impact" class="toc-link">Industry Impact</a></li>
+                                    <li><a href="#future-outlook" class="toc-link">Future Outlook</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                        
+                        <!-- Quick Actions -->
+                        <div class="quick-actions">
+                            <h4 class="quick-actions-title">
+                                <i class="fas fa-bolt"></i>
+                                Quick Actions
+                            </h4>
+                            <div class="action-buttons">
+                                <button class="action-btn like-btn" id="sidebarLikeBtn">
+                                    <i class="fas fa-heart"></i>
+                                    <span>Like</span>
+                                    <span class="action-count" id="likeCount">127</span>
+                                </button>
+                                <button class="action-btn share-btn" id="sidebarShareBtn">
+                                    <i class="fas fa-share"></i>
+                                    <span>Share</span>
+                                </button>
+                                <button class="action-btn bookmark-btn" id="sidebarBookmarkBtn">
+                                    <i class="fas fa-bookmark"></i>
+                                    <span>Save</span>
+                                </button>
+                                <button class="action-btn print-btn" id="printBtn">
+                                    <i class="fas fa-print"></i>
+                                    <span>Print</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Reading Progress -->
+                        <div class="reading-progress">
+                            <h4 class="progress-title">
+                                <i class="fas fa-chart-line"></i>
+                                Reading Progress
+                            </h4>
+                            <div class="progress-circle" id="progressCircle">
+                                <svg width="60" height="60">
+                                    <circle cx="30" cy="30" r="25" stroke="var(--bg-tertiary)" stroke-width="4" fill="none"></circle>
+                                    <circle cx="30" cy="30" r="25" stroke="var(--accent-primary)" stroke-width="4" fill="none" 
+                                            stroke-dasharray="157" stroke-dashoffset="157" id="progressRing"></circle>
+                                </svg>
+                                <span class="progress-text" id="progressText">0%</span>
+                            </div>
+                        </div>
+                    </aside>
+                    
+                    <article class="article-main">
+                        <div class="article-lead-section">
+                            <p class="article-lead" id="articleLead">
+                                Explore the latest developments in AI technology and how they're reshaping industries across the globe in 2025.
+                            </p>
+                            <div class="lead-highlight">
+                                <i class="fas fa-quote-left" aria-hidden="true"></i>
+                                <span>Key insights that will transform your understanding of modern AI</span>
+                            </div>
+                        </div>
+
+                        <div class="article-content-wrapper reading-focused">
+                            <div class="article-content-text" id="articleContent">
+                                <!-- Content will be dynamically loaded by the article loader -->
+                                <div class="content-placeholder">
+                                    <p><em>Loading article content...</em></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Article Tags -->
+                        <div class="article-tags" id="articleTags">
+                            <span class="tag-label">Tags:</span>
+                            <div class="tags-container">
+                                <span class="tag"><span>Artificial Intelligence</span></span>
+                                <span class="tag"><span>Machine Learning</span></span>
+                                <span class="tag"><span>Technology</span></span>
+                            </div>
+                        </div>
+                        
+                        <!-- Article Engagement -->
+                        <div class="article-engagement">
+                            <div class="engagement-stats">
+                                <div class="stat-item">
+                                    <i class="fas fa-eye"></i>
+                                    <span class="stat-number" id="viewCount">2.4K</span>
+                                    <span class="stat-label">Views</span>
+                                </div>
+                                <div class="stat-item">
+                                    <i class="fas fa-heart"></i>
+                                    <span class="stat-number" id="engagementLikeCount">127</span>
+                                    <span class="stat-label">Likes</span>
+                                </div>
+                                <div class="stat-item">
+                                    <i class="fas fa-comment"></i>
+                                    <span class="stat-number" id="commentCount">23</span>
+                                    <span class="stat-label">Comments</span>
+                                </div>
+                                <div class="stat-item">
+                                    <i class="fas fa-share"></i>
+                                    <span class="stat-number" id="shareCount">45</span>
+                                    <span class="stat-label">Shares</span>
+                                </div>
+                            </div>
+                            
+                            <div class="engagement-actions">
+                                <button class="engagement-btn like-btn" id="mainLikeBtn">
+                                    <i class="fas fa-heart"></i>
+                                    <span>Like Article</span>
+                                </button>
+                                <button class="engagement-btn share-btn" id="mainShareBtn">
+                                    <i class="fas fa-share"></i>
+                                    <span>Share Article</span>
+                                </button>
+                                <button class="engagement-btn bookmark-btn" id="mainBookmarkBtn">
+                                    <i class="fas fa-bookmark"></i>
+                                    <span>Bookmark</span>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Article Navigation -->
+                <nav class="article-navigation">
+                    <button class="nav-btn prev-btn" id="prevArticleBtn">
+                        <div class="nav-btn-content">
+                            <i class="fas fa-chevron-left"></i>
+                            <div class="nav-text">
+                                <span class="nav-label">Previous</span>
+                                <span class="nav-title" id="prevArticleTitle">Loading...</span>
+                            </div>
+                        </div>
+                    </button>
+                    <button class="nav-btn next-btn" id="nextArticleBtn">
+                        <div class="nav-btn-content">
+                            <div class="nav-text">
+                                <span class="nav-label">Next</span>
+                                <span class="nav-title" id="nextArticleTitle">Loading...</span>
+                            </div>
+                            <i class="fas fa-chevron-right"></i>
+                        </div>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Floating Action Buttons -->
+    <div class="floating-actions">
+        <button class="fab scroll-top-btn" id="scrollTopBtn" title="Scroll to top">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+        <button class="fab reading-mode-btn" id="readingModeBtn" title="Toggle reading mode">
+            <i class="fas fa-book-open"></i>
+        </button>
+        <button class="fab font-size-btn" id="fontSizeBtn" title="Adjust font size">
+            <i class="fas fa-text-height"></i>
+        </button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="article-database.js"></script>
+    <script src="article-loader.js"></script>
+    <script src="image-loader-enhanced.js"></script>
+    <script src="navbar-live-search.js"></script>
+    <script src="script_new.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Article Design Demo - TechBlog</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .demo-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: white;
+            border-radius: 16px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .feature-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--bg-tertiary);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-4px);
+        }
+        
+        .demo-button {
+            display: inline-block;
+            padding: 12px 24px;
+            background: var(--accent-primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .demo-button:hover {
+            background: var(--accent-secondary);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="demo-header">
+            <h1><i class="fas fa-magic"></i> Enhanced Article Design</h1>
+            <p>Experience the new and improved article reading experience</p>
+        </div>
+        
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3><i class="fas fa-chart-line"></i> Reading Progress</h3>
+                <p>Visual progress indicators with circular progress ring</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3><i class="fas fa-list"></i> Table of Contents</h3>
+                <p>Auto-generated TOC with smooth scroll navigation</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                <p>Print, text-to-speech, and font size controls</p>
+            </div>
+            
+            <div class="feature-card">
+                <h3><i class="fas fa-heart"></i> Enhanced Social</h3>
+                <p>Improved like, bookmark, and share functionality</p>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="article.html?id=1" class="demo-button">
+                <i class="fas fa-eye"></i> View Enhanced Article
+            </a>
+            <a href="index.html" class="demo-button">
+                <i class="fas fa-home"></i> Back to Home
+            </a>
+        </div>
+    </div>
+    
+    <script>
+        // Load theme preference
+        const theme = localStorage.getItem('theme') || 'dark';
+        document.body.className = theme === 'light' ? 'light-theme' : 'dark-theme';
+    </script>
+</body>
+</html>
